@@ -1,166 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hemant & Ankita — A Wedding Story</title>
-    <meta name="description" content="A cinematic, magazine-style album of Hemant & Ankita's engagement." />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wedding Magazine</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
 
-    <!-- ============ Loading Screen ============ -->
-    <div class="loader" id="loader">
-        <div class="loader__ornament">✦ ✦ ✦</div>
-        <div class="loader__text">Opening your magazine</div>
-    </div>
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <h2 class="gallery-title">Our Memories</h2>
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <div class="gallery-empty" id="galleryEmpty">Loading photos…</div>
+</section>
 
-    <!-- ============ Page Indicator (side dots) ============ -->
-    <nav class="page-indicator" id="pageIndicator">
-        <div class="page-indicator__dot active" data-section="cover"></div>
-        <div class="page-indicator__dot" data-section="spread1"></div>
-        <div class="page-indicator__dot" data-section="spread2"></div>
-        <div class="page-indicator__dot" data-section="spread3"></div>
-        <div class="page-indicator__dot" data-section="strip"></div>
-        <div class="page-indicator__dot" data-section="gallery"></div>
-    </nav>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox__close" id="lightboxClose">✕</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev">‹</button>
+  <button class="lightbox__nav lightbox__nav--next" id="lightboxNext">›</button>
 
-    <!-- ═══════ PAGE 1: COVER ═══════ -->
-    <section class="cover" id="cover">
-        <div class="cover__bg">
-            <img id="heroBgImg" src="https://lh3.googleusercontent.com/d/1JC15deFjufIH0CRrW7VJEcSqolopOFoD=w1920"
-                alt="Hemant & Ankita"
-                onerror="this.src='https://drive.google.com/uc?export=view&id=1JC15deFjufIH0CRrW7VJEcSqolopOFoD'" />
-        </div>
-        <div class="cover__content">
-            <p class="cover__label">A Wedding Story · Engagement Edition</p>
-            <div class="cover__line"></div>
-            <h1 class="cover__names">
-                Hemant
-                <span class="amp">& </span>
-                Ankita
-            </h1>
-            <p class="cover__subtitle">"Two souls, one heart, forever entwined."</p>
-        </div>
-        <div class="cover__bottom-ornament">
-            <span>Engagement</span>
-        </div>
-        <div class="cover__scroll">
-            <span>Turn the page</span>
-            <div class="cover__scroll-line"></div>
-        </div>
-    </section>
+  <div class="lightbox__image-wrap">
+    <img id="lightboxImg" src="" alt="Full image" />
+  </div>
 
-    <!-- ═══════ PAGE 2: FULL-BLEED SPREAD ═══════ -->
-    <section class="spread-full mag-page reveal-scale" id="spread1">
-        <div class="mag-page__number">Page 02</div>
-        <div class="spread-full__img">
-            <img src="https://lh3.googleusercontent.com/d/1yvjBCG2GHX8EPu7IKhPVPsEMGcZbw3ER=w1920" alt="The couple"
-                loading="lazy" />
-        </div>
-        <div class="spread-full__text">
-            <p class="spread-full__chapter">Chapter One</p>
-            <h2 class="spread-full__title">The Beginning<br>of Forever</h2>
-            <blockquote class="spread-full__quote">
-                "Every love story is beautiful, but ours is my favorite."
-            </blockquote>
-        </div>
-    </section>
+  <div class="lightbox__counter" id="lightboxCounter"></div>
+</div>
 
-    <!-- ═══════ PAGE 3: DOUBLE-PAGE SPREAD ═══════ -->
-    <section class="spread-duo mag-page" id="spread2">
-        <div class="mag-page__number">Page 03</div>
-        <div class="spread-duo__photo reveal-left">
-            <img src="https://lh3.googleusercontent.com/d/1lyIHOKEIONyOsb9RkoqB2Re2mMKg8CgB=w1600" alt="Together"
-                loading="lazy" />
-        </div>
-        <div class="spread-duo__content reveal-right">
-            <div class="spread-duo__big-num">02</div>
-            <p class="spread-duo__label">Chapter Two</p>
-            <h2 class="spread-duo__title">In All the World</h2>
-            <blockquote class="spread-duo__quote">
-                "In all the world, there is no heart for me like yours. In all the world, there is no love for you like
-                mine."
-            </blockquote>
-            <div class="spread-duo__ornament">✦ ✦ ✦</div>
-        </div>
-    </section>
-
-    <!-- ═══════ PAGE 4: BRIDE SPREAD (reversed) ═══════ -->
-    <section class="spread-duo mag-page" id="spread3" style="direction:rtl;">
-        <div class="mag-page__number" style="direction:ltr;">Page 04</div>
-        <div class="spread-duo__content reveal-left" style="direction:ltr;">
-            <div class="spread-duo__big-num">03</div>
-            <p class="spread-duo__label">The Bride</p>
-            <h2 class="spread-duo__title">Ankita</h2>
-            <blockquote class="spread-duo__quote">
-                "She wore grace like a crown, and love like a veil — radiant, timeless, unforgettable."
-            </blockquote>
-            <div class="spread-duo__ornament">✦</div>
-        </div>
-        <div class="spread-duo__photo reveal-right" style="direction:ltr;">
-            <img src="https://lh3.googleusercontent.com/d/1yBlIcxTJHH9Xdw0reae19dZTTpNHRT6L=w1600"
-                alt="The Bride - Ankita" loading="lazy" />
-        </div>
-    </section>
-
-    <!-- ═══════ PAGE 5: TRIPLE PHOTO STRIP ═══════ -->
-    <section class="strip mag-page" id="strip">
-        <div class="mag-page__number">Page 05</div>
-        <div class="strip__photo reveal-scale">
-            <img src="https://lh3.googleusercontent.com/d/1qXTmqzAEPDprO0mi65fryUzdBeqnzBbw=w1200" alt="Moment 1"
-                loading="lazy" />
-            <span class="strip__photo--label">Moments</span>
-        </div>
-        <div class="strip__photo reveal-scale" style="transition-delay:.15s;">
-            <img src="https://lh3.googleusercontent.com/d/1B_WCPXCtFJSy1vYkGI9E2h4fjrmzwdVr=w1200" alt="Moment 2"
-                loading="lazy" />
-            <span class="strip__photo--label">Together</span>
-        </div>
-        <div class="strip__photo reveal-scale" style="transition-delay:.3s;">
-            <img src="https://lh3.googleusercontent.com/d/1CS2Vio0f11TqQfILN7Wn2M3i0W9Ym0nb=w1200" alt="Moment 3"
-                loading="lazy" />
-            <span class="strip__photo--label">Forever</span>
-        </div>
-    </section>
-
-    <!-- ═══════ THE GALLERY ═══════ -->
-    <section class="gallery-section" id="gallery">
-        <div class="gallery-header reveal">
-            <p class="gallery-header__label">The Complete Album</p>
-            <h2 class="gallery-header__title">Every Frame<br>Tells a Story</h2>
-            <span class="gallery-header__ornament">✦ ✦ ✦</span>
-        </div>
-        <div class="gallery-grid" id="galleryGrid"></div>
-        <div class="gallery-empty" id="galleryEmpty" style="display:none;">
-            <p>Loading photos...</p>
-        </div>
-    </section>
-
-    <!-- ============ Lightbox ============ -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
-        <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous">‹</button>
-        <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next">›</button>
-        <div class="lightbox__image-wrap">
-            <img id="lightboxImg" src="" alt="Full size photo" />
-        </div>
-        <div class="lightbox__counter" id="lightboxCounter"></div>
-    </div>
-
-    <!-- ============ Footer ============ -->
-    <footer class="footer">
-        <div class="footer__ornament">✦ ✦ ✦</div>
-        <h3 class="footer__names">Hemant &amp; Ankita</h3>
-        <p class="footer__message">"And they lived happily ever after."</p>
-        <p class="footer__credit">With Love &amp; Blessings · 2025</p>
-    </footer>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
-
 </html>

@@ -1164,4 +1164,20 @@ html {
   .gallery-item {
     margin-bottom: 4px;
   }
+   /* ===============================
+   LIGHTBOX INTERACTION FIX
+   =============================== */
+
+.lightbox {
+  pointer-events: none;
+}
+
+.lightbox.active {
+  pointer-events: auto;
+}
+
+.lightbox__image-wrap img {
+  display: block;
+}
+
 }

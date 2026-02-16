@@ -125,48 +125,43 @@
 
   // ─── RENDER GALLERY ─────────────────────────
   function renderGallery(images) {
-    galleryGrid.innerHTML = '';
+  galleryGrid.innerHTML = '';
 
-    if (images.length === 0) {
-      galleryEmpty.style.display = 'block';
-      galleryEmpty.innerHTML = `
-        <p>Couldn't auto-load photos from Google Drive (CORS restriction).</p>
-        <p style="margin-top:12px; font-size:0.75rem; color:var(--text-muted);">
-          Open the browser console for instructions on adding images manually.
-        </p>
-      `;
-      console.info(
-        '%c📸 To add photos manually:%c\n' +
-        '1. Open your Google Drive folder\n' +
-        '2. Right-click each image → "Get link" → Copy the file ID from the URL\n' +
-        '3. In script.js, add image IDs to the MANUAL_IMAGE_IDS array\n' +
-        '   Example: const MANUAL_IMAGE_IDS = ["abc123...", "def456..."];',
-        'font-weight:bold; font-size:14px; color:#c9a84c;',
-        'font-size:12px; color:#bbb;'
-      );
-      return;
-    }
-
-    galleryEmpty.style.display = 'none';
-
-    images.forEach((img, i) => {
-      const item = document.createElement('div');
-      item.className = 'gallery-item reveal-scale';
-      item.style.transitionDelay = `${(i % 8) * 0.05}s`;
-      item.innerHTML = `
-        <img src="${img.thumbUrl}" alt="${img.name}" loading="lazy"
-             onerror="this.parentElement.style.display='none'" />
-        <div class="gallery-item__overlay">
-          <span>${img.name}</span>
-        </div>
-      `;
-      item.addEventListener('click', () => openLightbox(i));
-      galleryGrid.appendChild(item);
-    });
-
-    // Re-init scroll observer for new items
-    observeRevealElements();
+  if (images.length === 0) {
+    galleryEmpty.style.display = 'block';
+    galleryEmpty.innerHTML = `
+      <p>Couldn't auto-load photos from Google Drive.</p>
+    `;
+    return;
   }
+
+  galleryEmpty.style.display = 'none';
+
+  images.forEach((img, i) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item reveal-scale';
+    item.style.transitionDelay = `${(i % 8) * 0.05}s`;
+
+    item.innerHTML = `
+      <img 
+        src="${img.thumbUrl}" 
+        alt="${img.name}" 
+        loading="lazy"
+        onerror="this.src='${img.url}'"
+      />
+      <div class="gallery-item__overlay">
+        <span>${img.name}</span>
+      </div>
+    `;
+
+    // ✅ Always opens correct image
+    item.addEventListener('click', () => openLightbox(i));
+
+    galleryGrid.appendChild(item);
+  });
+
+  observeRevealElements();
+}
 
   // ─── COVER IMAGE ──────────────────────────
   function initCover() {
